@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VTuberプロフィールサイト制作｜web屋あかつき</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@400;700;900&family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== RESET & BASE ===== */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --pink:   #f06292;
+  --cyan:   #00e5ff;
+  --purple: #9c27b0;
+  --dark:   #0d0d1a;
+  --gold:   #ffd54f;
+  --white:  #fff;
+  --gray:   #f5f5f7;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans JP', sans-serif;
+  background: #fff;
+  color: #1a1a2e;
+  overflow-x: hidden;
+}
+
+/* ===== HERO ===== */
+.hero {
+  min-height: 100vh;
+  background: var(--dark);
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  padding: 40px 20px;
+}
+
+/* 背景グラデーション */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 50%, rgba(240,98,146,0.25) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 80% at 80% 30%, rgba(0,229,255,0.2) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 50% at 50% 100%, rgba(156,39,176,0.3) 0%, transparent 60%);
+}
+
+/* 星のパーティクル */
+.stars {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.star {
+  position: absolute;
+  border-radius: 50%;
+  background: #fff;
+  animation: twinkle linear infinite;
+}
+@keyframes twinkle {
+  0%,100% { opacity: 0.1; transform: scale(1); }
+  50%      { opacity: 0.8; transform: scale(1.4); }
+}
+
+.hero-inner { position: relative; z-index: 1; max-width: 700px; }
+
+.hero-badge {
+  display: inline-block;
+  background: linear-gradient(90deg, var(--pink), var(--purple));
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  padding: 6px 20px;
+  border-radius: 50px;
+  margin-bottom: 24px;
+}
+
+.hero h1 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(2rem, 6vw, 3.6rem);
+  font-weight: 900;
+  color: #fff;
+  line-height: 1.25;
+  margin-bottom: 20px;
+}
+
+.hero h1 .accent-pink  { color: var(--pink); }
+.hero h1 .accent-cyan  { color: var(--cyan); }
+
+.hero-sub {
+  color: rgba(255,255,255,0.75);
+  font-size: clamp(0.9rem, 2vw, 1.1rem);
+  line-height: 1.8;
+  margin-bottom: 40px;
+}
+
+.hero-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, var(--pink), #e91e8c);
+  color: #fff;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.1rem;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(240,98,146,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.hero-cta:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(240,98,146,0.6);
+}
+.hero-cta .arrow { font-size: 1.3rem; }
+
+.hero-note {
+  margin-top: 20px;
+  color: rgba(255,255,255,0.5);
+  font-size: 0.82rem;
+}
+
+/* ===== SECTION BASE ===== */
+section { padding: 80px 20px; }
+
+.section-label {
+  text-align: center;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--pink);
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+.section-title {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  font-weight: 900;
+  text-align: center;
+  margin-bottom: 48px;
+  line-height: 1.3;
+}
+
+/* ===== MERIT ===== */
+.merit { background: var(--gray); }
+
+.merit-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.merit-card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 32px 24px;
+  text-align: center;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.06);
+  transition: transform 0.25s, box-shadow 0.25s;
+}
+.merit-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 12px 40px rgba(0,0,0,0.1);
+}
+
+.merit-icon {
+  font-size: 2.6rem;
+  margin-bottom: 14px;
+}
+
+.merit-card h3 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 10px;
+  color: #1a1a2e;
+}
+
+.merit-card p {
+  font-size: 0.88rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+/* ===== TEMPLATES ===== */
+.templates { background: var(--dark); }
+.templates .section-title { color: #fff; }
+.templates .section-label { color: var(--cyan); }
+
+.tmpl-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 28px;
+  max-width: 960px;
+  margin: 0 auto;
+}
+
+.tmpl-card {
+  border-radius: 20px;
+  overflow: hidden;
+  transition: transform 0.25s;
+}
+.tmpl-card:hover { transform: translateY(-6px); }
+
+.tmpl-preview {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* テンプレA プレビュー */
+.tmpl-a .tmpl-preview {
+  background: linear-gradient(135deg, #ffe4f0, #fff0f8, #ffd6eb);
+}
+.tmpl-a .tmpl-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 50% 0%, rgba(255,100,150,0.2), transparent 60%);
+}
+.tmpl-a-avatar {
+  width: 72px; height: 72px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb3d9, #ff6699);
+  border: 4px solid #fff;
+  box-shadow: 0 6px 20px rgba(255,100,150,0.4);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+.tmpl-a .preview-name {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  color: #e05080;
+  position: relative;
+  z-index: 1;
+}
+.tmpl-a .preview-tag {
+  font-size: 0.75rem;
+  color: #b06080;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+/* テンプレB プレビュー */
+.tmpl-b .tmpl-preview {
+  background: #0a0a0f;
+}
+.tmpl-b .tmpl-preview::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg, transparent, transparent 2px,
+    rgba(0,240,255,0.03) 2px, rgba(0,240,255,0.03) 4px
+  );
+}
+.tmpl-b .tmpl-preview::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(145,70,255,0.3), transparent),
+    radial-gradient(ellipse 60% 40% at 50% 100%, rgba(0,240,255,0.15), transparent);
+}
+.tmpl-b-avatar {
+  width: 72px; height: 72px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #9146ff, #6a1fbf);
+  border: 3px solid #9146ff;
+  box-shadow: 0 0 24px rgba(145,70,255,0.6);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 2rem;
+}
+.tmpl-b .preview-name {
+  font-family: 'Orbitron', 'Zen Maru Gothic', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #00f0ff;
+  position: relative;
+  z-index: 1;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 12px rgba(0,240,255,0.5);
+}
+.tmpl-b .preview-tag {
+  font-size: 0.75rem;
+  color: #9146ff;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+}
+
+/* テンプレC プレビュー */
+.tmpl-c .tmpl-preview {
+  background: linear-gradient(120deg, #fafafa, #f0f4ff, #fff0f5);
+  animation: gradBg 6s ease-in-out infinite;
+}
+@keyframes gradBg {
+  0%,100% { background-position: 0% 50%; }
+  50%      { background-position: 100% 50%; }
+}
+.tmpl-c .tmpl-preview::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #e05080, #9146ff, #00b4d8);
+}
+.tmpl-c-avatar {
+  width: 64px; height: 64px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ddd, #bbb);
+  border: 3px solid #fff;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+  margin-bottom: 10px;
+  position: relative;
+  z-index: 1;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+}
+.tmpl-c .preview-name {
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  position: relative;
+  z-index: 1;
+}
+.tmpl-c .preview-tag {
+  font-size: 0.72rem;
+  color: #888;
+  position: relative;
+  z-index: 1;
+  margin-top: 4px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.tmpl-info {
+  padding: 20px;
+}
+
+.tmpl-a .tmpl-info { background: #fff5f9; }
+.tmpl-b .tmpl-info { background: #12121f; }
+.tmpl-c .tmpl-info { background: rgba(255,255,255,0.95); }
+
+.tmpl-label {
+  display: inline-block;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  padding: 3px 10px;
+  border-radius: 50px;
+  margin-bottom: 8px;
+}
+.tmpl-a .tmpl-label { background: #fce4ec; color: #e05080; }
+.tmpl-b .tmpl-label { background: rgba(145,70,255,0.2); color: #9146ff; }
+.tmpl-c .tmpl-label { background: #f0f4ff; color: #5c6bc0; }
+
+.tmpl-info h3 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+.tmpl-a .tmpl-info h3 { color: #e05080; }
+.tmpl-b .tmpl-info h3 { color: #00f0ff; }
+.tmpl-c .tmpl-info h3 { color: #1a1a2e; }
+
+.tmpl-info p {
+  font-size: 0.83rem;
+  line-height: 1.6;
+}
+.tmpl-a .tmpl-info p { color: #b06080; }
+.tmpl-b .tmpl-info p { color: #8080c0; }
+.tmpl-c .tmpl-info p { color: #777; }
+
+.tmpl-features {
+  margin-top: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.tmpl-feat {
+  font-size: 0.72rem;
+  padding: 3px 10px;
+  border-radius: 50px;
+  border: 1px solid;
+}
+.tmpl-a .tmpl-feat { border-color: #ffb3d9; color: #c0507a; background: transparent; }
+.tmpl-b .tmpl-feat { border-color: #2a2a6a; color: #6060b0; background: transparent; }
+.tmpl-c .tmpl-feat { border-color: #c5cae9; color: #5c6bc0; background: transparent; }
+
+/* ===== PRICE ===== */
+.price { background: var(--gray); }
+
+.price-card {
+  max-width: 540px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 8px 48px rgba(0,0,0,0.1);
+}
+
+.price-head {
+  background: linear-gradient(135deg, #1a1a2e, #2d1b69);
+  padding: 32px;
+  text-align: center;
+}
+
+.price-head .price-name {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 16px;
+}
+
+.price-amount {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 3rem;
+  font-weight: 900;
+  color: var(--gold);
+  line-height: 1;
+}
+.price-amount small {
+  font-size: 1rem;
+  color: rgba(255,255,255,0.7);
+  font-weight: 400;
+}
+
+.price-body { padding: 32px; }
+
+.price-list {
+  list-style: none;
+  margin-bottom: 28px;
+}
+.price-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #f0f0f0;
+  font-size: 0.92rem;
+  color: #333;
+  line-height: 1.5;
+}
+.price-list li:last-child { border-bottom: none; }
+.price-list .check {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  font-size: 0.7rem;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.price-note {
+  background: #fff8e1;
+  border-left: 3px solid var(--gold);
+  padding: 12px 16px;
+  border-radius: 0 8px 8px 0;
+  font-size: 0.83rem;
+  color: #7a6000;
+  line-height: 1.6;
+}
+
+/* ===== FLOW ===== */
+.flow { background: #fff; }
+
+.flow-steps {
+  max-width: 680px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.flow-steps::before {
+  content: '';
+  position: absolute;
+  left: 28px;
+  top: 28px;
+  bottom: 28px;
+  width: 2px;
+  background: linear-gradient(180deg, var(--pink), var(--purple), var(--cyan));
+}
+
+.flow-step {
+  display: flex;
+  gap: 24px;
+  margin-bottom: 40px;
+  align-items: flex-start;
+  position: relative;
+}
+.flow-step:last-child { margin-bottom: 0; }
+
+.flow-num {
+  width: 56px; height: 56px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.2rem;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+  box-shadow: 0 4px 16px rgba(240,98,146,0.4);
+  position: relative;
+  z-index: 1;
+}
+
+.flow-content h3 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  margin-bottom: 6px;
+  padding-top: 14px;
+}
+
+.flow-content p {
+  font-size: 0.88rem;
+  color: #666;
+  line-height: 1.7;
+}
+
+.flow-content .tip {
+  display: inline-block;
+  margin-top: 8px;
+  background: #fce4ec;
+  color: #c2185b;
+  font-size: 0.78rem;
+  padding: 4px 12px;
+  border-radius: 50px;
+}
+
+/* ===== FAQ ===== */
+.faq { background: var(--gray); }
+
+.faq-list {
+  max-width: 700px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.faq-item {
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+}
+
+.faq-q {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 20px 24px;
+  cursor: pointer;
+  user-select: none;
+}
+
+.faq-q .q-icon {
+  width: 28px; height: 28px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  font-size: 0.85rem;
+  font-weight: 900;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+
+.faq-q .q-text {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #1a1a2e;
+  flex: 1;
+}
+
+.faq-q .faq-arrow {
+  font-size: 0.8rem;
+  color: #aaa;
+  transition: transform 0.3s;
+}
+
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.3s;
+}
+
+.faq-item.open .faq-a {
+  max-height: 300px;
+  padding: 0 24px 20px;
+}
+
+.faq-item.open .faq-arrow {
+  transform: rotate(180deg);
+}
+
+.faq-a p {
+  font-size: 0.88rem;
+  color: #555;
+  line-height: 1.8;
+  border-top: 1px solid #f0f0f0;
+  padding-top: 16px;
+}
+
+/* ===== CTA BOTTOM ===== */
+.cta-bottom {
+  background: linear-gradient(135deg, #1a1a2e 0%, #2d1b69 50%, #0d1a2e 100%);
+  text-align: center;
+  padding: 100px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-bottom::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse 70% 50% at 30% 50%, rgba(240,98,146,0.2), transparent),
+    radial-gradient(ellipse 50% 60% at 70% 50%, rgba(0,229,255,0.15), transparent);
+}
+
+.cta-bottom h2 {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: clamp(1.6rem, 4vw, 2.6rem);
+  font-weight: 900;
+  color: #fff;
+  margin-bottom: 16px;
+  position: relative;
+}
+
+.cta-bottom p {
+  color: rgba(255,255,255,0.7);
+  font-size: 1rem;
+  margin-bottom: 40px;
+  position: relative;
+  line-height: 1.8;
+}
+
+.cta-bottom .btn-wrap {
+  position: relative;
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: linear-gradient(135deg, var(--pink), #e91e8c);
+  color: #fff;
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  padding: 16px 36px;
+  border-radius: 50px;
+  text-decoration: none;
+  box-shadow: 0 8px 32px rgba(240,98,146,0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 40px rgba(240,98,146,0.6);
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: #0d0d1a;
+  padding: 32px 20px;
+  text-align: center;
+  color: rgba(255,255,255,0.3);
+  font-size: 0.8rem;
+  line-height: 2;
+}
+
+/* ===== STICKY HEADER ===== */
+.site-header {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 28px;
+  background: rgba(13,13,26,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.header-logo {
+  font-family: 'Zen Maru Gothic', sans-serif;
+  font-size: 1rem;
+  font-weight: 900;
+  color: #fff;
+}
+.header-logo span { color: var(--pink); }
+
+.header-cta {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #fff;
+  font-size: 0.82rem;
+  font-weight: 700;
+  padding: 8px 20px;
+  border-radius: 50px;
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+.header-cta:hover { opacity: 0.85; }
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .hero h1 { font-size: 1.9rem; }
+  .flow-steps::before { left: 22px; }
+  .flow-num { width: 44px; height: 44px; font-size: 1rem; }
+  .flow-content h3 { padding-top: 8px; }
+}
+
+/* ===== FADE IN ANIMATION ===== */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: none;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== HEADER ===== -->
+<header class="site-header">
+  <div class="header-logo">web屋<span>あかつき</span></div>
+  <a href="https://coconala.com/" target="_blank" class="header-cta">ここから購入 →</a>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="stars" id="stars"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">✦ VTuber プロフィールサイト制作 ✦</div>
+    <h1>
+      あなただけの<br>
+      <span class="accent-pink">プロフィールサイト</span>を<br>
+      <span class="accent-cyan">最短即日</span>でお届け
+    </h1>
+    <p class="hero-sub">
+      テンプレートA・B・C の3種から選ぶだけ。<br>
+      トークルームでヒアリング → 即制作 → URLで納品。<br>
+      SNSに貼れる本格的なサイトを手軽に手に入れよう！
+    </p>
+    <a href="https://coconala.com/" target="_blank" class="hero-cta">
+      ご購入はこちら <span class="arrow">→</span>
+    </a>
+    <p class="hero-note">※ ご購入後トークルームにてヒアリングシートをお送りします</p>
+  </div>
+</section>
+
+<!-- ===== MERIT ===== -->
+<section class="merit">
+  <p class="section-label">FEATURES</p>
+  <h2 class="section-title">選ばれる3つの理由</h2>
+  <div class="merit-grid">
+    <div class="merit-card reveal">
+      <div class="merit-icon">⚡</div>
+      <h3>最短即日納品</h3>
+      <p>ヒアリング内容をいただき次第、すぐに制作開始。最短で当日中にURLをお届けします。</p>
+    </div>
+    <div class="merit-card reveal">
+      <div class="merit-icon">🎨</div>
+      <h3>3種のデザインから選べる</h3>
+      <p>ガーリーなピンク系・クールなサイバー系・シンプルなミニマル系。あなたのキャラに合ったデザインを選択できます。</p>
+    </div>
+    <div class="merit-card reveal">
+      <div class="merit-icon">📱</div>
+      <h3>スマホ対応・全項目充実</h3>
+      <p>SNSリンク・YouTube動画埋め込み・プロフィール・ファンアートタグなど、VTuberに必要な情報をすべて掲載できます。</p>
+    </div>
+    <div class="merit-card reveal">
+      <div class="merit-icon">🔗</div>
+      <h3>URLで即共有</h3>
+      <p>完成サイトはURLでお渡し。X（Twitter）のプロフィールやYouTubeチャンネルページに貼ってすぐ使えます。</p>
+    </div>
+    <div class="merit-card reveal">
+      <div class="merit-icon">✍️</div>
+      <h3>入力するだけで完成</h3>
+      <p>HTMLやCSSの知識は一切不要。ヒアリングシートに答えていただくだけで、すべてこちらで制作します。</p>
+    </div>
+    <div class="merit-card reveal">
+      <div class="merit-icon">💜</div>
+      <h3>クレジット入り</h3>
+      <p>全テンプレートにサイト制作者クレジット（Designed by web屋あかつき）を掲載。品質の証明にもなります。</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== TEMPLATES ===== -->
+<section class="templates">
+  <p class="section-label">TEMPLATES</p>
+  <h2 class="section-title" style="color:#fff;">3種のデザインテンプレート</h2>
+  <div class="tmpl-grid">
+
+    <!-- Template A -->
+    <div class="tmpl-card tmpl-a reveal">
+      <div class="tmpl-preview">
+        <div class="tmpl-a-avatar">🌸</div>
+        <div class="preview-name">あかつき</div>
+        <div class="preview-tag">歌とゲームが好きなVTuber ✦</div>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-label">TEMPLATE A</div>
+        <h3>ガーリー・ピンク系</h3>
+        <p>ふわっとしたピンクグラデーションにハートのパーティクル演出。かわいい系・歌手系のVTuberに最適。</p>
+        <div class="tmpl-features">
+          <span class="tmpl-feat">ハートパーティクル</span>
+          <span class="tmpl-feat">丸ゴシック体</span>
+          <span class="tmpl-feat">BOOTH対応</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Template B -->
+    <div class="tmpl-card tmpl-b reveal">
+      <div class="tmpl-preview">
+        <div class="tmpl-b-avatar">⚡</div>
+        <div class="preview-name">AKATSUKI</div>
+        <div class="preview-tag" style="color:#9146ff;">GAME × STREAM</div>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-label">TEMPLATE B</div>
+        <h3>サイバー・ダーク系</h3>
+        <p>黒背景に光るシアンとパープル。グリッチアニメーションとパーティクルが映えるゲーマー・配信者向けデザイン。</p>
+        <div class="tmpl-features">
+          <span class="tmpl-feat">グリッチアニメ</span>
+          <span class="tmpl-feat">Orbitronフォント</span>
+          <span class="tmpl-feat">BOOTH対応</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Template C -->
+    <div class="tmpl-card tmpl-c reveal">
+      <div class="tmpl-preview">
+        <div class="tmpl-c-avatar">🌿</div>
+        <div class="preview-name">Akatsuki</div>
+        <div class="preview-tag">vtuber · singer · gamer</div>
+      </div>
+      <div class="tmpl-info">
+        <div class="tmpl-label">TEMPLATE C</div>
+        <h3>ミニマル・クリーン系</h3>
+        <p>やわらかく動くグラデーション背景にガラスモーフィズム。シンプルで洗練されたマルチジャンル対応デザイン。</p>
+        <div class="tmpl-features">
+          <span class="tmpl-feat">グラスモーフィズム</span>
+          <span class="tmpl-feat">アニメ背景</span>
+          <span class="tmpl-feat">シンプル</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== PRICE ===== -->
+<section class="price">
+  <p class="section-label">PRICE</p>
+  <h2 class="section-title">料金・含まれるもの</h2>
+  <div class="price-card reveal">
+    <div class="price-head">
+      <div class="price-name">VTuberプロフィールサイト制作</div>
+      <div class="price-amount">¥ <span id="price-val">●●●●</span><small> （税込）</small></div>
+    </div>
+    <div class="price-body">
+      <ul class="price-list">
+        <li><span class="check">✓</span>テンプレートA・B・C から1種選択</li>
+        <li><span class="check">✓</span>名前・キャッチコピー・固定お知らせ</li>
+        <li><span class="check">✓</span>アイコン画像・バナー画像の設定</li>
+        <li><span class="check">✓</span>X（Twitter）・YouTube・Twitch・BOOTHリンク</li>
+        <li><span class="check">✓</span>YouTube動画の埋め込み</li>
+        <li><span class="check">✓</span>自己紹介・プロフィール・好きなもの</li>
+        <li><span class="check">✓</span>ファンへのメッセージ</li>
+        <li><span class="check">✓</span>ファンアートタグ表示</li>
+        <li><span class="check">✓</span>スマートフォン対応（レスポンシブ）</li>
+        <li><span class="check">✓</span>URLにてお渡し（そのまま共有可能）</li>
+      </ul>
+      <div class="price-note">
+        ⚠️ 修正対応は<strong>1回まで無料</strong>です。追加修正はオプション対応となります。<br>
+        ⚠️ 画像はトークルームのファイル添付機能でお送りください。
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="flow">
+  <p class="section-label">HOW TO ORDER</p>
+  <h2 class="section-title">ご注文の流れ</h2>
+  <div class="flow-steps">
+
+    <div class="flow-step reveal">
+      <div class="flow-num">1</div>
+      <div class="flow-content">
+        <h3>ococナラからご購入</h3>
+        <p>ご購入いただくとトークルームが開設されます。まずはお気軽にメッセージをお送りください！</p>
+      </div>
+    </div>
+
+    <div class="flow-step reveal">
+      <div class="flow-num">2</div>
+      <div class="flow-content">
+        <h3>ヒアリングシートにご記入</h3>
+        <p>トークルーム内にヒアリングシートをお送りします。テンプレの選択・名前・SNSリンクなどをご記入ください。画像はファイル添付機能でお送りください。</p>
+        <span class="tip">📝 シートへの記入例もお送りします</span>
+      </div>
+    </div>
+
+    <div class="flow-step reveal">
+      <div class="flow-num">3</div>
+      <div class="flow-content">
+        <h3>制作開始</h3>
+        <p>ヒアリング内容を確認後、すぐに制作を開始します。基本的に<strong>24時間以内</strong>を目標に対応します。</p>
+      </div>
+    </div>
+
+    <div class="flow-step reveal">
+      <div class="flow-num">4</div>
+      <div class="flow-content">
+        <h3>納品URLをお渡し</h3>
+        <p>完成したサイトのURLをトークルームにてお送りします。ご確認いただき、修正がある場合はこのタイミングでお申し付けください。</p>
+        <span class="tip">🔗 そのままSNSに貼って使えます！</span>
+      </div>
+    </div>
+
+    <div class="flow-step reveal">
+      <div class="flow-num">5</div>
+      <div class="flow-content">
+        <h3>ご確認・完了</h3>
+        <p>問題なければオープン！ X（Twitter）のプロフィールリンクやYouTubeチャンネルにURLを貼ってご活用ください。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FAQ ===== -->
+<section class="faq">
+  <p class="section-label">FAQ</p>
+  <h2 class="section-title">よくある質問</h2>
+  <div class="faq-list">
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">HTMLやCSSの知識がなくても大丈夫ですか？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>はい、まったく問題ありません！ヒアリングシートに必要な情報を記入していただくだけで、すべてこちらで制作します。専門知識は一切不要です。</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">納品はどのような形式ですか？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>Google DriveにてURLをお渡しします。URLを知っている方なら誰でも閲覧できる形式でお届けします。X（Twitter）やYouTubeのリンク欄にそのまま貼り付けてご使用いただけます。</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">テンプレートはあとから変更できますか？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>ご注文前であれば自由に変更いただけます。ご購入後はヒアリングシートにてご希望のテンプレートをお知らせください。制作開始後の変更は別途ご相談ください。</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">画像はどうやって送ればいいですか？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>ococナラのトークルームのファイル添付機能でお送りください。アイコン画像とバナー画像の2枚が必要です。推奨サイズはアイコンが500×500px、バナーが1500×500px程度です。</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">SNSリンクが一部しかない場合は？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>X（Twitter）またはYouTubeのどちらか一方があればOKです。Twitch・BOOTHなどは任意項目なので、空欄でも問題ありません。空欄の項目は自動的に非表示になります。</p>
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <div class="faq-q">
+        <div class="q-icon">Q</div>
+        <div class="q-text">納期はどのくらいかかりますか？</div>
+        <div class="faq-arrow">▼</div>
+      </div>
+      <div class="faq-a">
+        <p>ヒアリングシートをご記入いただいてから、基本的に24時間以内を目標に納品しています。混み合っている場合は事前にお知らせします。</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== CTA BOTTOM ===== -->
+<section class="cta-bottom">
+  <h2>さあ、あなただけの<br>プロフィールサイトを作ろう</h2>
+  <p>
+    テンプレを選んで情報を送るだけ。<br>
+    最短即日でURLをお届けします！
+  </p>
+  <div class="btn-wrap">
+    <a href="https://coconala.com/" target="_blank" class="btn-primary">
+      ococナラでご購入 →
+    </a>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="site-footer">
+  <p>web屋あかつき｜VTuberプロフィールサイト制作</p>
+  <p style="margin-top:8px; font-size:0.75rem;">
+    ※ 本サービスはococナラを通じてのみ販売しております。<br>
+    ※ 外部での直接取引はお断りしております。
+  </p>
+</footer>
+
+<script>
+// ===== 星のパーティクル =====
+const starsEl = document.getElementById('stars');
+for (let i = 0; i < 60; i++) {
+  const s = document.createElement('div');
+  s.className = 'star';
+  const size = Math.random() * 2.5 + 0.5;
+  s.style.cssText = `
+    width:${size}px; height:${size}px;
+    left:${Math.random()*100}%;
+    top:${Math.random()*100}%;
+    animation-duration:${(Math.random()*4+2).toFixed(1)}s;
+    animation-delay:${(Math.random()*4).toFixed(1)}s;
+  `;
+  starsEl.appendChild(s);
+}
+
+// ===== スクロールリビール =====
+const reveals = document.querySelectorAll('.reveal');
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 60);
+    }
+  });
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObs.observe(el));
+
+// ===== FAQ アコーディオン =====
+document.querySelectorAll('.faq-q').forEach(q => {
+  q.addEventListener('click', () => {
+    const item = q.closest('.faq-item');
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  });
+});
+
+// ===== ヘッダーのスクロール透過 =====
+const header = document.querySelector('.site-header');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > 60) {
+    header.style.background = 'rgba(13,13,26,0.95)';
+  } else {
+    header.style.background = 'rgba(13,13,26,0.85)';
+  }
+});
+</script>
+
+</body>
+</html>
